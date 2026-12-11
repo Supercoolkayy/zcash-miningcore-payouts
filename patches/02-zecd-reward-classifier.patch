@@ -1,0 +1,68 @@
+diff --git a/src/Miningcore/Blockchain/Equihash/ZecdRewardClassifier.cs b/src/Miningcore/Blockchain/Equihash/ZecdRewardClassifier.cs
+new file mode 100644
+index 0000000..fd9fa65
+--- /dev/null
++++ b/src/Miningcore/Blockchain/Equihash/ZecdRewardClassifier.cs
+@@ -0,0 +1,62 @@
++using Miningcore.Blockchain;
++using Miningcore.Mining;
++using Miningcore.Persistence.Model;
++using Newtonsoft.Json.Linq;
++using Block = Miningcore.Persistence.Model.Block;
++
++namespace Miningcore.Blockchain.Equihash;
++
++public partial class EquihashPayoutHandler
++{
++    public override async Task<Block[]> ClassifyBlocksAsync(IMiningPool pool, Block[] blocks, CancellationToken ct)
++    {
++        if(poolExtraConfig?.ZecdTransparentPayouts != true)
++            return await base.ClassifyBlocksAsync(pool, blocks, ct);
++
++        var updated = new List<Block>();
++        foreach(var block in blocks)
++        {
++            var canonical = await payoutChain.ExecuteAsync<string>(logger, "getblockhash", ct, new object[] { block.BlockHeight });
++            if(canonical.Error != null || string.IsNullOrEmpty(canonical.Response) || string.IsNullOrEmpty(block.Hash))
++                continue;
++            if(canonical.Response != block.Hash)
++            {
++                block.Status = BlockStatus.Orphaned;
++                block.Reward = 0;
++                updated.Add(block);
++                continue;
++            }
++
++            var chainBlock = await payoutChain.ExecuteAsync<JObject>(logger, "getblock", ct, new object[] { block.Hash, 1 });
++            if(chainBlock.Error != null || (string)chainBlock.Response?["tx"]?.First != block.TransactionConfirmationData)
++                continue;
++
++            var txid = block.TransactionConfirmationData;
++            var decoded = await payoutChain.ExecuteAsync<JObject>(logger, "getrawtransaction", ct, new object[] { txid, 1 });
++            var wallet = await rpcClient.ExecuteAsync<JObject>(logger, "gettransaction", ct, new object[] { txid });
++            if(decoded.Error != null || wallet.Error != null || (string)decoded.Response?["blockhash"] != block.Hash ||
++               decoded.Response["vin"]?.First?["coinbase"] == null || (string)wallet.Response?["blockhash"] != block.Hash)
++                continue;
++
++            // Include only the transparent output(s) owned at the configured pool reward address.
++            var outputs = decoded.Response["vout"].Where(o => o["scriptPubKey"]?["addresses"]?.Values<string>()
++                .Contains(poolConfig.Address) == true).ToArray();
++            if(outputs.Length == 0 || outputs.Any(o => o["valueZat"]?.Type != JTokenType.Integer))
++                continue;
++            var amount = outputs.Sum(o => (long)o["valueZat"]) / 100000000m;
++            var received = wallet.Response["details"]?.Where(d => (string)d["address"] == poolConfig.Address &&
++                (string)d["category"] == "receive").Sum(d => (decimal)d["amount"]);
++            if(amount <= 0 || received != amount)
++                continue;
++
++            var confirmations = Math.Min((int?)chainBlock.Response["confirmations"] ?? 0,
++                (int?)wallet.Response["confirmations"] ?? 0);
++            var required = Math.Max(100, extraPoolEndpointConfig?.MinimumConfirmations ?? 100);
++            block.Reward = amount;
++            block.ConfirmationProgress = Math.Clamp((double)confirmations / required, 0, 1);
++            block.Status = confirmations >= required ? BlockStatus.Confirmed : BlockStatus.Pending;
++            updated.Add(block);
++        }
++        return updated.ToArray();
++    }
++}

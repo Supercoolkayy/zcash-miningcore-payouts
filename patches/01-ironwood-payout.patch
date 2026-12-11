@@ -1,0 +1,246 @@
+diff --git a/src/Miningcore/Blockchain/Equihash/Configuration/EquihashPoolConfigExtra.cs b/src/Miningcore/Blockchain/Equihash/Configuration/EquihashPoolConfigExtra.cs
+index d50128c..eadc300 100644
+--- a/src/Miningcore/Blockchain/Equihash/Configuration/EquihashPoolConfigExtra.cs
++++ b/src/Miningcore/Blockchain/Equihash/Configuration/EquihashPoolConfigExtra.cs
+@@ -11,6 +11,12 @@ public class EquihashPoolConfigExtra
+     [JsonProperty("z-address")]
+     public string ZAddress { get; set; }
+ 
++    [JsonProperty("zecdTransparentPayouts")]
++    public bool ZecdTransparentPayouts { get; set; }
++
++    [JsonProperty("zecdPayoutDaemon")]
++    public Miningcore.Configuration.DaemonEndpointConfig ZecdPayoutDaemon { get; set; }
++
+     /// <summary>
+     /// Custom Arguments for getblocktemplate RPC
+     /// </summary>
+diff --git a/src/Miningcore/Blockchain/Equihash/EquihashPayoutHandler.cs b/src/Miningcore/Blockchain/Equihash/EquihashPayoutHandler.cs
+index 88a945c..ad71689 100644
+--- a/src/Miningcore/Blockchain/Equihash/EquihashPayoutHandler.cs
++++ b/src/Miningcore/Blockchain/Equihash/EquihashPayoutHandler.cs
+@@ -21,7 +21,7 @@ using IBlockRepository = Miningcore.Persistence.Repositories.IBlockRepository;
+ namespace Miningcore.Blockchain.Equihash;
+ 
+ [CoinFamily(CoinFamily.Equihash)]
+-public class EquihashPayoutHandler : BitcoinPayoutHandler
++public partial class EquihashPayoutHandler : BitcoinPayoutHandler
+ {
+     public EquihashPayoutHandler(
+         IComponentContext ctx,
+@@ -56,6 +56,23 @@ public class EquihashPayoutHandler : BitcoinPayoutHandler
+ 
+         poolExtraConfig = pc.Extra.SafeExtensionDataAs<EquihashPoolConfigExtra>();
+ 
++        if(poolExtraConfig?.ZecdTransparentPayouts == true)
++        {
++            if(pc.Template.Symbol != "ZEC" || poolExtraConfig.ZecdPayoutDaemon == null)
++                throw new InvalidOperationException("zecdTransparentPayouts requires ZEC and zecdPayoutDaemon");
++            payoutChain = rpcClient;
++            rpcClient = new Miningcore.Rpc.RpcClient(poolExtraConfig.ZecdPayoutDaemon,
++                ctx.Resolve<Newtonsoft.Json.JsonSerializerSettings>(), messageBus, pc.Id);
++            var chain = await WalletAsync("getblockchaininfo", ct);
++            var shield = await WalletAsync("z_validateaddress", ct, poolExtraConfig.ZAddress);
++            var reward = await WalletAsync("getaddressinfo", ct, pc.Address);
++            if((string)chain["upgrades"]?["37a5165b"]?["status"] != "active" ||
++               (bool?)reward["ismine"] != true || string.IsNullOrEmpty((string)reward["scriptPubKey"]) ||
++               (bool?)shield["ismine"] != true || !JToken.DeepEquals(shield["receivers"], new JArray("orchard")))
++                throw new InvalidOperationException("Expected active NU6.3, an owned transparent reward address and an owned Orchard-only UA");
++            return;
++        }
++
+         // detect network
+         var blockchainInfoResponse = await rpcClient.ExecuteAsync<BlockchainInfo>(logger, BitcoinCommands.GetBlockchainInfo, ct);
+ 
+@@ -84,7 +101,9 @@ public class EquihashPayoutHandler : BitcoinPayoutHandler
+         
+         // Some projects like Veruscoin does not require shielding before being able to spend coins.
+         // They can also sends coins from a t-address to t-addresses and z-addresses
+-        if(supportsSendCurrency)
++        if(poolExtraConfig?.ZecdTransparentPayouts == true)
++            await PayTransparentBatchAsync(ct);
++        else if(supportsSendCurrency)
+             await PayoutSendCurrencyAsync(pool, balances, ct);
+         else
+             await PayoutZSendManyAsync(pool, balances, ct);
+diff --git a/src/Miningcore/Payments/PayoutHandlerBase.cs b/src/Miningcore/Payments/PayoutHandlerBase.cs
+index 468e1ac..340dd26 100644
+--- a/src/Miningcore/Payments/PayoutHandlerBase.cs
++++ b/src/Miningcore/Payments/PayoutHandlerBase.cs
+@@ -146,7 +146,8 @@ public abstract class PayoutHandlerBase
+     /// <summary>True/false when known, null when it can't be told right now (fee skipped this time).</summary>
+     protected virtual Task<bool?> CheckDevFeeAddressAsync(string address, CancellationToken ct) => Task.FromResult<bool?>(true);
+ 
+-    protected async Task PersistPaymentsAsync(Balance[] balances, string transactionConfirmation)
++    protected async Task PersistPaymentsAsync(Balance[] balances, string transactionConfirmation,
++        Func<IDbConnection, IDbTransaction, Task<bool>> claimBatch = null)
+     {
+         Contract.RequiresNonNull(balances);
+         Contract.Requires<ArgumentException>(!string.IsNullOrEmpty(transactionConfirmation));
+@@ -159,6 +160,8 @@ public abstract class PayoutHandlerBase
+             {
+                 await cf.RunTx(async (con, tx) =>
+                 {
++                    if(claimBatch != null && !await claimBatch(con, tx))
++                        return; // A previous attempt already committed the batch.
+                     foreach(var balance in balances)
+                     {
+                         if(!string.IsNullOrEmpty(transactionConfirmation) && poolConfig.RewardRecipients.All(x => x.Address != balance.Address))
+diff --git a/src/Miningcore/Blockchain/Equihash/ZecdTransparentPayout.cs b/src/Miningcore/Blockchain/Equihash/ZecdTransparentPayout.cs
+new file mode 100644
+--- /dev/null
++++ b/src/Miningcore/Blockchain/Equihash/ZecdTransparentPayout.cs
+@@ -0,0 +1,143 @@
++using System.Data;
++using Dapper;
++using Miningcore.Persistence.Model;
++using Newtonsoft.Json;
++using Newtonsoft.Json.Linq;
++
++namespace Miningcore.Blockchain.Equihash;
++
++public partial class EquihashPayoutHandler
++{
++    private Miningcore.Rpc.RpcClient payoutChain;
++
++    private sealed class Batch
++    {
++        public Guid Id { get; set; } = Guid.NewGuid();
++        public Balance[] Payees { get; set; }
++        public string StageAddress { get; set; }
++        public decimal StageAmount { get; set; }
++        public string StageOperation { get; set; }
++        public string StageTx { get; set; }
++        public bool Sending { get; set; }
++        public string PaymentOperation { get; set; }
++    }
++
++    private async Task<JToken> WalletAsync(string method, CancellationToken ct, params object[] args)
++    {
++        var result = await rpcClient.ExecuteAsync<JToken>(logger, method, ct, args);
++        if(result.Error != null)
++            throw new InvalidOperationException($"{method}: {result.Error.Code} {result.Error.Message}");
++        return result.Response;
++    }
++
++    private async Task<string> CompletedTxAsync(string operation, CancellationToken ct)
++    {
++        if(string.IsNullOrEmpty(operation))
++            throw new InvalidOperationException("Dispatch outcome unknown. Reconcile the pending batch before resuming.");
++        var result = (await WalletAsync("z_getoperationstatus", ct, (object)new[] {operation})).SingleOrDefault();
++        if(result == null || (string)result["id"] != operation)
++            throw new InvalidOperationException($"Wallet lost operation {operation}. Reconcile the pending batch.");
++        var txid = (string)result.SelectToken("result.txid");
++        switch((string)result["status"])
++        {
++            case "queued":
++            case "executing":
++                return null;
++            case "success" when txid?.Length == 64:
++                return txid;
++            default:
++                throw new InvalidOperationException($"Held operation {operation}: {result}");
++        }
++    }
++
++    private Task SaveAsync(IDbConnection con, Batch batch) => con.ExecuteAsync(
++        "UPDATE zecd_payout_batch SET snapshot=@snapshot WHERE id=@Id",
++        new {batch.Id, snapshot = JsonConvert.SerializeObject(batch)});
++
++    private async Task PayTransparentBatchAsync(CancellationToken ct)
++    {
++        using var con = await cf.OpenConnectionAsync();
++        var key = new {pool = poolConfig.Id};
++        // Session lock covers wallet RPCs and the commit on the accounting connection.
++        if(!await con.ExecuteScalarAsync<bool>("SELECT pg_try_advisory_lock(hashtextextended(@pool, 317))", key))
++            return;
++        try
++        {
++            var snapshot = await con.QuerySingleOrDefaultAsync<string>(
++                "SELECT snapshot FROM zecd_payout_batch WHERE poolid=@pool", key);
++            if(snapshot == null)
++            {
++                await ShieldCoinbaseAsync(ct);
++                // Re-read after acquiring the lock: a concurrent scheduler may already have paid.
++                var eligible = await balanceRepo.GetPoolBalancesOverThresholdAsync(con, poolConfig.Id,
++                    poolConfig.PaymentProcessing.MinimumPayment);
++                var payees = eligible.OrderBy(b => b.Address, StringComparer.Ordinal)
++                    .Select(b => b with {Amount = decimal.Truncate(b.Amount * 100000000m) / 100000000m})
++                    .Where(b => b.Amount > 0).ToArray();
++                if(payees.Length == 0)
++                    return;
++                var outputBytes = 0;
++                foreach(var payee in payees)
++                {
++                    var info = await WalletAsync("getaddressinfo", ct, payee.Address);
++                    var script = (string)info["scriptPubKey"];
++                    if(script == null || !(script.Length == 50 && script.StartsWith("76a914") && script.EndsWith("88ac") ||
++                                            script.Length == 46 && script.StartsWith("a914") && script.EndsWith("87")))
++                        throw new InvalidOperationException($"Expected a bare P2PKH/P2SH miner address: {payee.Address}");
++                    outputBytes += 9 + script.Length / 2;
++                }
++                // Reserve the expected ZIP-317 fee for one P2PKH input and standard outputs. zecd calculates the fee.
++                var finalFee = 0.00005m * Math.Max(2, (outputBytes + 33) / 34);
++                var amount = payees.Sum(b => b.Amount) + finalFee;
++                var notes = await WalletAsync("listunspent", ct, ZMinConfirmations);
++                if(notes.Where(n => (string)n["pool"] == "ironwood" && (bool)n["spendable"])
++                    .Sum(n => (decimal)n["amount"]) <= amount)
++                    return;
++                var batch = new Batch {Payees = payees, StageAmount = amount,
++                    StageAddress = (string)await WalletAsync("getnewaddress", ct, "", "transparent")};
++                await con.ExecuteAsync("INSERT INTO zecd_payout_batch(poolid,id,snapshot) VALUES(@pool,@Id,@snapshot)",
++                    new {key.pool, batch.Id, snapshot = JsonConvert.SerializeObject(batch)});
++                batch.StageOperation = (string)await WalletAsync("z_sendmany", ct, poolExtraConfig.ZAddress,
++                    new[] {new {address = batch.StageAddress, amount}}, ZMinConfirmations, null, "AllowRevealedRecipients");
++                await SaveAsync(con, batch);
++                return;
++            }
++
++            var pending = JsonConvert.DeserializeObject<Batch>(snapshot);
++            if(!pending.Sending)
++            {
++                pending.StageTx ??= await CompletedTxAsync(pending.StageOperation, ct);
++                if(pending.StageTx == null)
++                    return;
++                await SaveAsync(con, pending);
++                var utxos = await WalletAsync("listunspent", ct, ZMinConfirmations);
++                var staged = utxos.Where(u => (string)u["address"] == pending.StageAddress).ToArray();
++                if(staged.Length == 0)
++                    return;
++                if(staged.Length != 1 || (string)staged[0]["txid"] != pending.StageTx ||
++                   (decimal)staged[0]["amount"] != pending.StageAmount || (bool)staged[0]["generated"])
++                    throw new InvalidOperationException("Unexpected staging UTXO. Reconcile the batch.");
++                pending.Sending = true;
++                await SaveAsync(con, pending); // ambiguous RPC replies must never trigger a second send
++                pending.PaymentOperation = (string)await WalletAsync("z_sendmany", ct, pending.StageAddress,
++                    pending.Payees.Select(b => new {address = b.Address, amount = b.Amount}).ToArray(),
++                    ZMinConfirmations, null, "AllowFullyTransparent");
++                await SaveAsync(con, pending);
++            }
++            string txid;
++            while((txid = await CompletedTxAsync(pending.PaymentOperation, ct)) == null)
++                await Task.Delay(TimeSpan.FromSeconds(2), ct);
++            // zecd can commit a send locally and defer broadcast after a transport error.
++            var visible = await payoutChain.ExecuteAsync<JObject>(logger, "getrawtransaction", ct, new object[] {txid, 1});
++            if((string)visible.Response?["txid"] != txid)
++                return;
++            await PersistPaymentsAsync(pending.Payees, txid, async (db, tx) =>
++                await db.ExecuteAsync("DELETE FROM zecd_payout_batch WHERE id=@Id", new {pending.Id}, tx) == 1);
++            NotifyPayoutSuccess(poolConfig.Id, pending.Payees, new[] {txid}, null);
++        }
++        finally
++        {
++            await con.ExecuteAsync("SELECT pg_advisory_unlock(hashtextextended(@pool, 317))", key);
++        }
++    }
++}
+diff --git a/src/Miningcore/Persistence/Postgres/Scripts/zecd_payout.sql b/src/Miningcore/Persistence/Postgres/Scripts/zecd_payout.sql
+new file mode 100644
+--- /dev/null
++++ b/src/Miningcore/Persistence/Postgres/Scripts/zecd_payout.sql
+@@ -0,0 +1,5 @@
++CREATE TABLE IF NOT EXISTS zecd_payout_batch (
++    poolid text PRIMARY KEY,
++    id uuid UNIQUE NOT NULL,
++    snapshot text NOT NULL
++);
