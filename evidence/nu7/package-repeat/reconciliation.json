@@ -1,0 +1,41 @@
+{
+  "height": 13,
+  "block": "0dc7e8cc57e055e0efebb58a93cddef36ca62329b27010ba59aec2798fc7b679",
+  "coinbase": "06c47e5cea7ea7e66f31a0a60db6835de3d0290a3a27e687ca9b814ca815a8c8",
+  "reward_zat": 183333334,
+  "invalid_proofs_rejected": 1,
+  "miners": [
+    {
+      "address": "tmPX54UynZt5BcgMkGn1ZKBrrgdPnt9XGoM",
+      "shares": 2,
+      "earned_zat": "110000000.4",
+      "postgres_credit_zat": "110000000.400000000",
+      "confirmed_zat": 110000000,
+      "carry_zat": "0.400000000"
+    },
+    {
+      "address": "tmV7zmzo2tBytwJy11Vt3mivdo2PdZ3MyyN",
+      "shares": 1,
+      "earned_zat": "55000000.2",
+      "postgres_credit_zat": "55000000.200000000",
+      "confirmed_zat": 55000000,
+      "carry_zat": "0.200000000"
+    }
+  ],
+  "fees_zat": [
+    15000,
+    15000,
+    10000
+  ],
+  "remaining_pool_wallet_zat": 18293334,
+  "txids": [
+    "1aa01a0ffb851e2eab552b0e9787a9e63215bb3e0c29c158db21e49d74b88bdd",
+    "529be7c021e42f27ca1d9782a836b833950f149f56884cd69817c2861afc51cd",
+    "379746f0181ed7292b95dbbbfa21e7e6b02979b04cd82398f438520d4cf46bc7"
+  ],
+  "duplicate_payments": 0,
+  "missing_whole_zat": 0,
+  "zip_sha256": "420a42bb3bcd4e57e3cb34af82117b3ba588c4bafd2c5f08c59cf0275afc49aa",
+  "check": "Executed the extracted ZIP with a fresh private chain, wallets and PostgreSQL cluster, using the local pinned tool cache and source mirror.",
+  "result": "PASS"
+}

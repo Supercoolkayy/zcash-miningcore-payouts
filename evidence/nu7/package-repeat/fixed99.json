@@ -1,0 +1,63 @@
+{
+  "shares": [
+    {
+      "poolid": "zec-test",
+      "blockheight": 13,
+      "difficulty": 1,
+      "networkdifficulty": 8.50000050663951,
+      "miner": "tmPX54UynZt5BcgMkGn1ZKBrrgdPnt9XGoM",
+      "worker": "cpu",
+      "useragent": "NU7-regtest/1",
+      "ipaddress": "::ffff:127.0.0.1",
+      "source": null,
+      "created": "2026-12-04T13:05:38.331406-05:00"
+    },
+    {
+      "poolid": "zec-test",
+      "blockheight": 13,
+      "difficulty": 1,
+      "networkdifficulty": 8.50000050663951,
+      "miner": "tmPX54UynZt5BcgMkGn1ZKBrrgdPnt9XGoM",
+      "worker": "cpu",
+      "useragent": "NU7-regtest/1",
+      "ipaddress": "::ffff:127.0.0.1",
+      "source": null,
+      "created": "2026-12-04T13:05:38.34692-05:00"
+    },
+    {
+      "poolid": "zec-test",
+      "blockheight": 13,
+      "difficulty": 1,
+      "networkdifficulty": 8.50000050663951,
+      "miner": "tmV7zmzo2tBytwJy11Vt3mivdo2PdZ3MyyN",
+      "worker": "cpu",
+      "useragent": "NU7-regtest/1",
+      "ipaddress": "::ffff:127.0.0.1",
+      "source": null,
+      "created": "2026-12-04T13:05:38.392876-05:00"
+    }
+  ],
+  "blocks": [
+    {
+      "id": 1,
+      "poolid": "zec-test",
+      "blockheight": 13,
+      "networkdifficulty": 8.50000050663951,
+      "status": "pending",
+      "type": null,
+      "confirmationprogress": 0.99,
+      "effort": 0.23529410362243652,
+      "minereffort": null,
+      "transactionconfirmationdata": "06c47e5cea7ea7e66f31a0a60db6835de3d0290a3a27e687ca9b814ca815a8c8",
+      "miner": "tmV7zmzo2tBytwJy11Vt3mivdo2PdZ3MyyN",
+      "reward": 1.83333334,
+      "source": null,
+      "hash": "0dc7e8cc57e055e0efebb58a93cddef36ca62329b27010ba59aec2798fc7b679",
+      "created": "2026-12-04T13:05:38.392876-05:00"
+    }
+  ],
+  "balance_changes": [],
+  "balances": [],
+  "payments": [],
+  "zecd_payout_batch": []
+}

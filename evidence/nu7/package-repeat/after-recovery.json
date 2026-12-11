@@ -1,0 +1,110 @@
+{
+  "shares": [
+    {
+      "poolid": "zec-test",
+      "blockheight": 13,
+      "difficulty": 1,
+      "networkdifficulty": 8.50000050663951,
+      "miner": "tmV7zmzo2tBytwJy11Vt3mivdo2PdZ3MyyN",
+      "worker": "cpu",
+      "useragent": "NU7-regtest/1",
+      "ipaddress": "::ffff:127.0.0.1",
+      "source": null,
+      "created": "2026-12-04T13:05:38.392876-05:00"
+    }
+  ],
+  "blocks": [
+    {
+      "id": 1,
+      "poolid": "zec-test",
+      "blockheight": 13,
+      "networkdifficulty": 8.50000050663951,
+      "status": "confirmed",
+      "type": null,
+      "confirmationprogress": 1,
+      "effort": 0.23529410362243652,
+      "minereffort": null,
+      "transactionconfirmationdata": "06c47e5cea7ea7e66f31a0a60db6835de3d0290a3a27e687ca9b814ca815a8c8",
+      "miner": "tmV7zmzo2tBytwJy11Vt3mivdo2PdZ3MyyN",
+      "reward": 1.83333334,
+      "source": null,
+      "hash": "0dc7e8cc57e055e0efebb58a93cddef36ca62329b27010ba59aec2798fc7b679",
+      "created": "2026-12-04T13:05:38.392876-05:00"
+    }
+  ],
+  "balance_changes": [
+    {
+      "id": 1,
+      "poolid": "zec-test",
+      "address": "tmV7zmzo2tBytwJy11Vt3mivdo2PdZ3MyyN",
+      "amount": 0.550000002,
+      "usage": "Reward for 0K shares for block 13",
+      "tags": [],
+      "created": "2026-12-04T13:05:57.632138-05:00"
+    },
+    {
+      "id": 2,
+      "poolid": "zec-test",
+      "address": "tmPX54UynZt5BcgMkGn1ZKBrrgdPnt9XGoM",
+      "amount": 1.100000004,
+      "usage": "Reward for 0K shares for block 13",
+      "tags": [],
+      "created": "2026-12-04T13:05:57.64776-05:00"
+    },
+    {
+      "id": 3,
+      "poolid": "zec-test",
+      "address": "tmPX54UynZt5BcgMkGn1ZKBrrgdPnt9XGoM",
+      "amount": -1.1,
+      "usage": "Balance reset after payment",
+      "tags": [],
+      "created": "2026-12-04T13:06:35.890958-05:00"
+    },
+    {
+      "id": 4,
+      "poolid": "zec-test",
+      "address": "tmV7zmzo2tBytwJy11Vt3mivdo2PdZ3MyyN",
+      "amount": -0.55,
+      "usage": "Balance reset after payment",
+      "tags": [],
+      "created": "2026-12-04T13:06:35.931418-05:00"
+    }
+  ],
+  "balances": [
+    {
+      "poolid": "zec-test",
+      "address": "tmPX54UynZt5BcgMkGn1ZKBrrgdPnt9XGoM",
+      "amount": 4e-09,
+      "created": "2026-12-04T13:05:57.64776-05:00",
+      "updated": "2026-12-04T18:06:35.879539-05:00"
+    },
+    {
+      "poolid": "zec-test",
+      "address": "tmV7zmzo2tBytwJy11Vt3mivdo2PdZ3MyyN",
+      "amount": 2e-09,
+      "created": "2026-12-04T13:05:57.632138-05:00",
+      "updated": "2026-12-04T18:06:35.879539-05:00"
+    }
+  ],
+  "payments": [
+    {
+      "id": 2,
+      "poolid": "zec-test",
+      "coin": "ZEC",
+      "address": "tmPX54UynZt5BcgMkGn1ZKBrrgdPnt9XGoM",
+      "amount": 1.1,
+      "transactionconfirmationdata": "379746f0181ed7292b95dbbbfa21e7e6b02979b04cd82398f438520d4cf46bc7",
+      "created": "2026-12-04T13:06:35.883114-05:00"
+    },
+    {
+      "id": 3,
+      "poolid": "zec-test",
+      "coin": "ZEC",
+      "address": "tmV7zmzo2tBytwJy11Vt3mivdo2PdZ3MyyN",
+      "amount": 0.55,
+      "transactionconfirmationdata": "379746f0181ed7292b95dbbbfa21e7e6b02979b04cd82398f438520d4cf46bc7",
+      "created": "2026-12-04T13:06:35.930779-05:00"
+    }
+  ],
+  "zecd_payout_batch": []
+}

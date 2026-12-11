@@ -1,0 +1,43 @@
+{
+  "pool": "zec-test",
+  "scheme": {
+    "enabled": true,
+    "minimumPayment": 0.001,
+    "payoutScheme": "PROP",
+    "payoutSchemeConfig": {
+      "factor": 2.0
+    }
+  },
+  "reward_recipients": [
+    {
+      "address": "tmKff7DhNnsMg74fWcVZiABuuCTLioVEkET",
+      "percentage": 10
+    }
+  ],
+  "ports": {
+    "56123": {
+      "difficulty": 1,
+      "listenAddress": "127.0.0.1"
+    }
+  },
+  "network": {
+    "diff1": "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "solutionSize": 36,
+    "solutionPreambleSize": 1,
+    "solver": {
+      "hash": "equihash",
+      "args": [
+        48,
+        5,
+        "ZcashPoW"
+      ]
+    },
+    "coinbaseTxNetwork": "zcash-reg",
+    "payFoundersReward": true,
+    "percentFoundersReward": 20,
+    "foundersRewardAddresses": [
+      "t2FwcEhFdNXuFMv1tcYwaBJtYVtMj8b1uTg"
+    ],
+    "foundersRewardSubsidyHalvingInterval": 150
+  }
+}

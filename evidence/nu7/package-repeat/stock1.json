@@ -1,0 +1,45 @@
+{
+  "block": {
+    "id": 1,
+    "poolid": "zec-test",
+    "blockheight": 13,
+    "networkdifficulty": 8.50000050663951,
+    "status": "orphaned",
+    "type": null,
+    "confirmationprogress": 0,
+    "effort": 0.23529410362243652,
+    "minereffort": null,
+    "transactionconfirmationdata": "06c47e5cea7ea7e66f31a0a60db6835de3d0290a3a27e687ca9b814ca815a8c8",
+    "miner": "tmV7zmzo2tBytwJy11Vt3mivdo2PdZ3MyyN",
+    "reward": 0.0,
+    "source": null,
+    "hash": "0dc7e8cc57e055e0efebb58a93cddef36ca62329b27010ba59aec2798fc7b679",
+    "created": "2026-12-04T13:05:38.392876-05:00"
+  },
+  "source_database": "snapshot of real pending block and shares",
+  "wallet": {
+    "amount": 1.83333334,
+    "bip125-replaceable": "no",
+    "blockhash": "0dc7e8cc57e055e0efebb58a93cddef36ca62329b27010ba59aec2798fc7b679",
+    "blockheight": 13,
+    "blockindex": 0,
+    "blocktime": 1296688606,
+    "confirmations": 1,
+    "details": [
+      {
+        "address": "tmKff7DhNnsMg74fWcVZiABuuCTLioVEkET",
+        "amount": 1.83333334,
+        "category": "receive",
+        "diversifier_index": 1,
+        "label": "",
+        "pool": "transparent",
+        "vout": 0
+      }
+    ],
+    "hex": "0600008098b684d8d90a1977000000000d000000010000000000000000000000000000000000000000000000000000000000000000ffffffff065d04f09fa693ffffffff01d671ed0a000000001976a9146d2ed96454dc1a38cd6c340e69e918efbc99153588ac00000000",
+    "time": 1296688606,
+    "timereceived": 1296688606,
+    "txid": "06c47e5cea7ea7e66f31a0a60db6835de3d0290a3a27e687ca9b814ca815a8c8",
+    "walletconflicts": []
+  }
+}

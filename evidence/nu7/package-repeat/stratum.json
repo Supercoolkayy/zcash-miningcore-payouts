@@ -1,0 +1,225 @@
+[
+  {
+    "miner": "tmPX54UynZt5BcgMkGn1ZKBrrgdPnt9XGoM",
+    "sent": {
+      "id": 1,
+      "method": "mining.subscribe",
+      "params": [
+        "NU7-regtest/1"
+      ]
+    }
+  },
+  {
+    "miner": "tmPX54UynZt5BcgMkGn1ZKBrrgdPnt9XGoM",
+    "received": {
+      "result": [
+        "0HNQI64POI3GS",
+        "500001"
+      ],
+      "id": 1
+    }
+  },
+  {
+    "miner": "tmPX54UynZt5BcgMkGn1ZKBrrgdPnt9XGoM",
+    "sent": {
+      "id": 2,
+      "method": "mining.authorize",
+      "params": [
+        "tmPX54UynZt5BcgMkGn1ZKBrrgdPnt9XGoM.cpu",
+        "x"
+      ]
+    }
+  },
+  {
+    "miner": "tmPX54UynZt5BcgMkGn1ZKBrrgdPnt9XGoM",
+    "received": {
+      "result": true,
+      "id": 2
+    }
+  },
+  {
+    "miner": "tmPX54UynZt5BcgMkGn1ZKBrrgdPnt9XGoM",
+    "received": {
+      "jsonrpc": "2.0",
+      "method": "mining.set_target",
+      "params": [
+        "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80"
+      ],
+      "id": null
+    }
+  },
+  {
+    "miner": "tmPX54UynZt5BcgMkGn1ZKBrrgdPnt9XGoM",
+    "received": {
+      "jsonrpc": "2.0",
+      "method": "mining.notify",
+      "params": [
+        "00000001",
+        "04000000",
+        "5f024ba547e7a36cf37d233bd77578d052302914e6d2066685fc597f05d4f9ab",
+        "c8a815a84c819bca87e6273a0a29d0e35d83b60da6a0316fe6a77eea5c7ec406",
+        "19521055843660c07aba131a795488d495b5720b3430dd7b01e1e7a2cbfd93b2",
+        "dee5494d",
+        "0f0f0f20",
+        true
+      ],
+      "id": null
+    }
+  },
+  {
+    "miner": "tmV7zmzo2tBytwJy11Vt3mivdo2PdZ3MyyN",
+    "sent": {
+      "id": 1,
+      "method": "mining.subscribe",
+      "params": [
+        "NU7-regtest/1"
+      ]
+    }
+  },
+  {
+    "miner": "tmV7zmzo2tBytwJy11Vt3mivdo2PdZ3MyyN",
+    "received": {
+      "result": [
+        "0HNQI64POI3GT",
+        "500002"
+      ],
+      "id": 1
+    }
+  },
+  {
+    "miner": "tmV7zmzo2tBytwJy11Vt3mivdo2PdZ3MyyN",
+    "sent": {
+      "id": 2,
+      "method": "mining.authorize",
+      "params": [
+        "tmV7zmzo2tBytwJy11Vt3mivdo2PdZ3MyyN.cpu",
+        "x"
+      ]
+    }
+  },
+  {
+    "miner": "tmV7zmzo2tBytwJy11Vt3mivdo2PdZ3MyyN",
+    "received": {
+      "result": true,
+      "id": 2
+    }
+  },
+  {
+    "miner": "tmV7zmzo2tBytwJy11Vt3mivdo2PdZ3MyyN",
+    "received": {
+      "jsonrpc": "2.0",
+      "method": "mining.set_target",
+      "params": [
+        "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80"
+      ],
+      "id": null
+    }
+  },
+  {
+    "miner": "tmV7zmzo2tBytwJy11Vt3mivdo2PdZ3MyyN",
+    "received": {
+      "jsonrpc": "2.0",
+      "method": "mining.notify",
+      "params": [
+        "00000001",
+        "04000000",
+        "5f024ba547e7a36cf37d233bd77578d052302914e6d2066685fc597f05d4f9ab",
+        "c8a815a84c819bca87e6273a0a29d0e35d83b60da6a0316fe6a77eea5c7ec406",
+        "19521055843660c07aba131a795488d495b5720b3430dd7b01e1e7a2cbfd93b2",
+        "dee5494d",
+        "0f0f0f20",
+        true
+      ],
+      "id": null
+    }
+  },
+  {
+    "miner": "tmPX54UynZt5BcgMkGn1ZKBrrgdPnt9XGoM",
+    "sent": {
+      "id": 3,
+      "method": "mining.submit",
+      "params": [
+        "tmPX54UynZt5BcgMkGn1ZKBrrgdPnt9XGoM.cpu",
+        "00000001",
+        "dee5494d",
+        "efefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+        "24000000000000000000000000000000000000000000000000000000000000000000000000"
+      ]
+    }
+  },
+  {
+    "miner": "tmPX54UynZt5BcgMkGn1ZKBrrgdPnt9XGoM",
+    "received": {
+      "result": false,
+      "error": {
+        "code": 20,
+        "message": "invalid solution",
+        "data": null
+      },
+      "id": 3
+    }
+  },
+  {
+    "miner": "tmPX54UynZt5BcgMkGn1ZKBrrgdPnt9XGoM",
+    "sent": {
+      "id": 4,
+      "method": "mining.submit",
+      "params": [
+        "tmPX54UynZt5BcgMkGn1ZKBrrgdPnt9XGoM.cpu",
+        "00000001",
+        "dee5494d",
+        "0000000000000000000000000000000000000000000000000000000000",
+        "2409209af5e0e91347a70b5562d45472d1d13312cf9012f607eead861317b71e025aa32fb1"
+      ]
+    }
+  },
+  {
+    "miner": "tmPX54UynZt5BcgMkGn1ZKBrrgdPnt9XGoM",
+    "received": {
+      "result": true,
+      "id": 4
+    }
+  },
+  {
+    "miner": "tmPX54UynZt5BcgMkGn1ZKBrrgdPnt9XGoM",
+    "sent": {
+      "id": 5,
+      "method": "mining.submit",
+      "params": [
+        "tmPX54UynZt5BcgMkGn1ZKBrrgdPnt9XGoM.cpu",
+        "00000001",
+        "dee5494d",
+        "1727000000000000000000000000000000000000000000000000000000",
+        "24025bc75592038737dc0e7e6898f3135a6dc80d2c958bc9154f21f13bb10f27a78e3615d3"
+      ]
+    }
+  },
+  {
+    "miner": "tmPX54UynZt5BcgMkGn1ZKBrrgdPnt9XGoM",
+    "received": {
+      "result": true,
+      "id": 5
+    }
+  },
+  {
+    "miner": "tmV7zmzo2tBytwJy11Vt3mivdo2PdZ3MyyN",
+    "sent": {
+      "id": 3,
+      "method": "mining.submit",
+      "params": [
+        "tmV7zmzo2tBytwJy11Vt3mivdo2PdZ3MyyN.cpu",
+        "00000001",
+        "dee5494d",
+        "214e000000000000000000000000000000000000000000000000000000",
+        "24023bed58f535e550ac077b619835567b03ba0feb69bee376b2c9fe5e76d86c760df997a7"
+      ]
+    }
+  },
+  {
+    "miner": "tmV7zmzo2tBytwJy11Vt3mivdo2PdZ3MyyN",
+    "received": {
+      "result": true,
+      "id": 3
+    }
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "start": 13,
+  "end": 137,
+  "non_coinbase_txids": [
+    "1aa01a0ffb851e2eab552b0e9787a9e63215bb3e0c29c158db21e49d74b88bdd",
+    "529be7c021e42f27ca1d9782a836b833950f149f56884cd69817c2861afc51cd",
+    "379746f0181ed7292b95dbbbfa21e7e6b02979b04cd82398f438520d4cf46bc7"
+  ],
+  "mempool_after_extra": [],
+  "recipient_wallet_tx": {
+    "amount": 1.65,
+    "bip125-replaceable": "no",
+    "blockhash": "4465503a4fb81cdb132eb3d3701f2da9a43658432bd443eee565742da8635931",
+    "blockheight": 137,
+    "blocktime": 1296688627,
+    "confirmations": 1,
+    "details": [
+      {
+        "address": "tmPX54UynZt5BcgMkGn1ZKBrrgdPnt9XGoM",
+        "amount": 1.1,
+        "category": "receive",
+        "diversifier_index": 0,
+        "label": "",
+        "pool": "transparent",
+        "vout": 0
+      },
+      {
+        "address": "tmV7zmzo2tBytwJy11Vt3mivdo2PdZ3MyyN",
+        "amount": 0.55,
+        "category": "receive",
+        "diversifier_index": 1,
+        "label": "",
+        "pool": "transparent",
+        "vout": 1
+      }
+    ],
+    "hex": "0600008098b684d8d90a1977000000000101000001cd51fc1a86c21798d64c88569f140f9533b836a882971dca272fe421c0e79b5200000000694630430220193abe4b1c964f10ca2c77b3cd123a6656d01e66dc28a364093228104b7b31ac021f73c271a9eed3709130b5dd5d4ff568059164983ff1d7dc635305755662e239012103d7490a8df2acf3f41dcd3d2057395192ac77ca73efc779ac1759719c1afeb8f7ffffffff0280778e06000000001976a914976f9a7d2cc7395c502de0ae91ac99327f367e3588acc03b4703000000001976a914d4e336f9dc5e10bfd7fae10fef048e51ead6c9ec88ac00000000",
+    "time": 1296688627,
+    "timereceived": 1296688627,
+    "txid": "379746f0181ed7292b95dbbbfa21e7e6b02979b04cd82398f438520d4cf46bc7",
+    "walletconflicts": []
+  },
+  "pool_unspent": [
+    {
+      "address": "",
+      "amount": 0.18293334,
+      "confirmations": 13,
+      "pool": "ironwood",
+      "safe": true,
+      "solvable": true,
+      "spendable": true,
+      "txid": "529be7c021e42f27ca1d9782a836b833950f149f56884cd69817c2861afc51cd",
+      "vout": 0
+    }
+  ]
+}
