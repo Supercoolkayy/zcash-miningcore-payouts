@@ -1,0 +1,18 @@
+{
+  "asset": "zcash-regtest-windows-x64.zip",
+  "sha256": "c658f480d2b8a893dd576242f820218967f156498824f959b2d4c3714fe9c66a",
+  "files": {
+    "zecd.exe": {
+      "original_sha256": "bf5c123d5d622b85960caccff19b7867e13f25cd24a68db4d84e86150a0bfc6d",
+      "release_sha256": "bd1c6930d289ed990131fb211732e08fb5c0e29c33888c22e4c01058d2fc74d5",
+      "normalized_prefixes": 3044,
+      "identical_text_section_sha256": "c6c7df859d8bd429b39a6de08cd8ed460f9454fdfe14e6825a023342f576284c"
+    },
+    "zebrad.exe": {
+      "original_sha256": "922fc01352996e9cc79d7c0019ac991a5c8141335825e3facebac7a5935cdb33",
+      "release_sha256": "a9c09bc9d57a7b38cda109f3e27637cd892d37be31dca568f6439d221ff3cc9c",
+      "normalized_prefixes": 3849,
+      "identical_text_section_sha256": "b55c5a300706fb387aa02e349c0c9df7d40525a20fa1c3045e07f002062cfbba"
+    }
+  }
+}
