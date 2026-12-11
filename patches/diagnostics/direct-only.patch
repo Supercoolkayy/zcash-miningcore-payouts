@@ -1,0 +1,55 @@
+diff --git a/src/Miningcore/Blockchain/Equihash/EquihashPayoutHandler.cs b/src/Miningcore/Blockchain/Equihash/EquihashPayoutHandler.cs
+index 88a945c..b876bac 100644
+--- a/src/Miningcore/Blockchain/Equihash/EquihashPayoutHandler.cs
++++ b/src/Miningcore/Blockchain/Equihash/EquihashPayoutHandler.cs
+@@ -72,7 +72,7 @@ public class EquihashPayoutHandler : BitcoinPayoutHandler
+         supportsSendCurrency = responseSendCurrency.Error.Code != (int) BitcoinRPCErrorCode.RPC_METHOD_NOT_FOUND;
+         
+         // detect z_sendmany PrivacyPolicy support
+-        var responseZSendMany = await rpcClient.ExecuteAsync<string>(logger, EquihashCommands.ZSendMany, ct, new object[] { poolExtraConfig.ZAddress, new [] { new ZSendManyRecipient { Address = poolExtraConfig.ZAddress, Amount = 0.0m } }, ZMinConfirmations, TransferFee, "WrongPrivacyPolicy" }); // we willingly provide the wrong parameter for "PrivacyPolicy" in order to detect its support and more importantly not accidently altering the pool wallet
++        var responseZSendMany = await rpcClient.ExecuteAsync<string>(logger, EquihashCommands.ZSendMany, ct, new object[] { poolExtraConfig.ZAddress, new [] { new ZSendManyRecipient { Address = poolExtraConfig.ZAddress, Amount = 0.0m } }, ZMinConfirmations, null, "WrongPrivacyPolicy" }); // Invalid policy probes support without sending funds.
+         supportsZSendManyPrivacyPolicy = responseZSendMany.Error?.Code == (int) BitcoinRPCErrorCode.RPC_INVALID_PARAMETER;
+         if(responseZSendMany.Error?.Code != null)
+             logger.Debug(() => $"[{LogCategory}] {EquihashCommands.ZSendMany} 'PrivacyPolicy' support returned error: {responseZSendMany.Error?.Message} code {responseZSendMany.Error?.Code}");
+@@ -132,23 +132,6 @@ public class EquihashPayoutHandler : BitcoinPayoutHandler
+ 
+             var pageAmount = amounts.Sum(x => x.Amount);
+ 
+-            // check shielded balance
+-            var balanceResponse = await rpcClient.ExecuteAsync<object>(logger, EquihashCommands.ZGetBalance, ct, new object[]
+-            {
+-                poolExtraConfig.ZAddress, // default account
+-                ZMinConfirmations, // only spend funds covered by this many confirmations
+-            });
+-
+-            if(balanceResponse.Error != null || (decimal) (double) balanceResponse.Response - TransferFee < pageAmount)
+-            {
+-                if(balanceResponse.Error != null)
+-                    logger.Warn(() => $"[{LogCategory}] {EquihashCommands.ZGetBalance} returned error: {balanceResponse.Error.Message} code {balanceResponse.Error.Code}");
+-                else
+-                    logger.Info(() => $"[{LogCategory}] Insufficient shielded balance for payment of {FormatAmount(pageAmount)}");
+-
+-                return;
+-            }
+-
+             logger.Info(() => $"[{LogCategory}] Paying {FormatAmount(pageAmount)} to {page.Length} addresses");
+ 
+             object[] args;
+@@ -163,7 +146,7 @@ public class EquihashPayoutHandler : BitcoinPayoutHandler
+                     poolExtraConfig.ZAddress, // default account
+                     amounts, // addresses and associated amounts
+                     ZMinConfirmations, // only spend funds covered by this many confirmations
+-                    TransferFee,
++                    null,
+                     PrivacyPolicy // allow transactions with transparent recipients to be processed, which is not enabled by default for that coin because of severe privacy reinforcements
+                 };
+             }
+@@ -174,7 +157,7 @@ public class EquihashPayoutHandler : BitcoinPayoutHandler
+                     poolExtraConfig.ZAddress, // default account
+                     amounts, // addresses and associated amounts
+                     ZMinConfirmations, // only spend funds covered by this many confirmations
+-                    TransferFee
++                    null
+                 };
+             }
+ 
