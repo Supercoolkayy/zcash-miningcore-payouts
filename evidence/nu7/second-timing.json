@@ -1,0 +1,8 @@
+{
+  "setting": "second primary NU7 run with cached dependencies on the development machine",
+  "start_observation": "setup log creation time",
+  "end_observation": "verification log last write time",
+  "start_utc": "2026-12-04T17:59:37.581830+00:00",
+  "end_utc": "2026-12-04T18:02:11.655965+00:00",
+  "elapsed_seconds": 154.074
+}
