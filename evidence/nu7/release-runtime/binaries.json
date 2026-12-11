@@ -1,0 +1,10 @@
+{
+  "zebrad": {
+    "version": "zebrad 7.0.0-rc.0",
+    "sha256": "a9c09bc9d57a7b38cda109f3e27637cd892d37be31dca568f6439d221ff3cc9c"
+  },
+  "zecd": {
+    "version": "zecd 0.10.0",
+    "sha256": "bd1c6930d289ed990131fb211732e08fb5c0e29c33888c22e4c01058d2fc74d5"
+  }
+}

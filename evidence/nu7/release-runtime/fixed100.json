@@ -1,0 +1,73 @@
+{
+  "shares": [
+    {
+      "poolid": "zec-test",
+      "blockheight": 13,
+      "difficulty": 1,
+      "networkdifficulty": 8.50000050663951,
+      "miner": "tmVppXDQ2gL9HGrVgbGe3Vpdi4jcjq9nV8n",
+      "worker": "cpu",
+      "useragent": "NU7-regtest/1",
+      "ipaddress": "::ffff:127.0.0.1",
+      "source": null,
+      "created": "2026-12-04T22:36:30.01785-05:00"
+    }
+  ],
+  "blocks": [
+    {
+      "id": 1,
+      "poolid": "zec-test",
+      "blockheight": 13,
+      "networkdifficulty": 8.50000050663951,
+      "status": "confirmed",
+      "type": null,
+      "confirmationprogress": 1,
+      "effort": 0.23529410362243652,
+      "minereffort": null,
+      "transactionconfirmationdata": "7b42aa96bcb00ab25db65be0eeab09012b825b525ce54dddcba34632714d442c",
+      "miner": "tmVppXDQ2gL9HGrVgbGe3Vpdi4jcjq9nV8n",
+      "reward": 1.83333334,
+      "source": null,
+      "hash": "07570e5d1b1875cdb2b265c2a6ed9658c9018564d667e9818e372d3a4d1728be",
+      "created": "2026-12-04T22:36:30.01785-05:00"
+    }
+  ],
+  "balance_changes": [
+    {
+      "id": 1,
+      "poolid": "zec-test",
+      "address": "tmVppXDQ2gL9HGrVgbGe3Vpdi4jcjq9nV8n",
+      "amount": 0.550000002,
+      "usage": "Reward for 0K shares for block 13",
+      "tags": [],
+      "created": "2026-12-04T22:37:00.394273-05:00"
+    },
+    {
+      "id": 2,
+      "poolid": "zec-test",
+      "address": "tmRmWuWrbbwKvdy2pqAEfPAHW4MrYQuh4B2",
+      "amount": 1.100000004,
+      "usage": "Reward for 0K shares for block 13",
+      "tags": [],
+      "created": "2026-12-04T22:37:00.419039-05:00"
+    }
+  ],
+  "balances": [
+    {
+      "poolid": "zec-test",
+      "address": "tmVppXDQ2gL9HGrVgbGe3Vpdi4jcjq9nV8n",
+      "amount": 0.550000002,
+      "created": "2026-12-04T22:37:00.394273-05:00",
+      "updated": "2026-12-04T22:37:00.394273-05:00"
+    },
+    {
+      "poolid": "zec-test",
+      "address": "tmRmWuWrbbwKvdy2pqAEfPAHW4MrYQuh4B2",
+      "amount": 1.100000004,
+      "created": "2026-12-04T22:37:00.419039-05:00",
+      "updated": "2026-12-04T22:37:00.419039-05:00"
+    }
+  ],
+  "payments": [],
+  "zecd_payout_batch": []
+}

@@ -1,0 +1,56 @@
+{
+  "start": 13,
+  "end": 137,
+  "non_coinbase_txids": [
+    "0b9c1400d538964bf39dcb81a306a8800f5b4cc18e109dd43076da491d84e855",
+    "0bcf59ed21839fdc4d73395b70a260a5ac8cdee86800c3298400011d8a075175",
+    "6e8ba13e3e313af656c2d660434a3ac24218b2a55ea43f7af0003e1355987f28"
+  ],
+  "mempool_after_extra": [],
+  "recipient_wallet_tx": {
+    "amount": 1.65,
+    "bip125-replaceable": "no",
+    "blockhash": "77fef06e9d3301a0ea5c097e663aecfcf72fcfc71e769d4a84f5439c9421c185",
+    "blockheight": 137,
+    "blocktime": 1296688627,
+    "confirmations": 1,
+    "details": [
+      {
+        "address": "tmRmWuWrbbwKvdy2pqAEfPAHW4MrYQuh4B2",
+        "amount": 1.1,
+        "category": "receive",
+        "diversifier_index": 0,
+        "label": "",
+        "pool": "transparent",
+        "vout": 0
+      },
+      {
+        "address": "tmVppXDQ2gL9HGrVgbGe3Vpdi4jcjq9nV8n",
+        "amount": 0.55,
+        "category": "receive",
+        "diversifier_index": 1,
+        "label": "",
+        "pool": "transparent",
+        "vout": 1
+      }
+    ],
+    "hex": "0600008098b684d8d90a19770000000001010000017551078a1d01008429c30068e8de8caca560a2705b39734ddc9f8321ed59cf0b000000006b483045022100c53f7c506c6c222e3f26d117040fb2029f56f23a29bad0201e61cf3345deb44d02202e612d81a8608603c69e59efff1179a7f1415c326f01754fc16ad4e79c6b6f57012102a1e1f0fd6be7453f63bcc99435b4f12856e10ce0a6a81e8f1612ea23eb58959bffffffff0280778e06000000001976a914b01b40ce3167fef722b16088b8b2305434eb9eff88acc03b4703000000001976a914dc9bb576e7aaefcc338300a3522f085ef28f5bed88ac00000000",
+    "time": 1296688627,
+    "timereceived": 1296688627,
+    "txid": "6e8ba13e3e313af656c2d660434a3ac24218b2a55ea43f7af0003e1355987f28",
+    "walletconflicts": []
+  },
+  "pool_unspent": [
+    {
+      "address": "",
+      "amount": 0.18293334,
+      "confirmations": 13,
+      "pool": "ironwood",
+      "safe": true,
+      "solvable": true,
+      "spendable": true,
+      "txid": "0bcf59ed21839fdc4d73395b70a260a5ac8cdee86800c3298400011d8a075175",
+      "vout": 1
+    }
+  ]
+}
