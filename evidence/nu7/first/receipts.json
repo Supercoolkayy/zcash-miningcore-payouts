@@ -1,0 +1,26 @@
+[
+  {
+    "address": "tmTGU8GQ1HbRoGW7UMyzoreFwb8y6ttb7Vu",
+    "amount": 0.55,
+    "confirmations": 1,
+    "generated": false,
+    "pool": "transparent",
+    "safe": true,
+    "solvable": true,
+    "spendable": true,
+    "txid": "91ad4613440f221a11e10a66366e41b58ce4af46a7567be8b2359d2915e88d9f",
+    "vout": 0
+  },
+  {
+    "address": "tmTfkT46SJnhsVx8BFRZ42Q4xTVufTScNvr",
+    "amount": 1.1,
+    "confirmations": 1,
+    "generated": false,
+    "pool": "transparent",
+    "safe": true,
+    "solvable": true,
+    "spendable": true,
+    "txid": "91ad4613440f221a11e10a66366e41b58ce4af46a7567be8b2359d2915e88d9f",
+    "vout": 1
+  }
+]

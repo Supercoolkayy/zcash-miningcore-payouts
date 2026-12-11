@@ -1,0 +1,11 @@
+{
+  "table_rows": {
+    "shares": 0,
+    "blocks": 0,
+    "balances": 0,
+    "payments": 0,
+    "balance_changes": 0
+  },
+  "miner_wallet": [],
+  "pool_wallet": []
+}

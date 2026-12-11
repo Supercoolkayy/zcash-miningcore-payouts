@@ -1,0 +1,10 @@
+[2026-12-04 12:52:48.6075] [I] [zec-test] Stratum ports 127.0.0.1:52218 online
+[2026-12-04 12:53:06.3440] [I] [zec-test] [0HNQI5TPMAFSL] Authorized worker tmTfkT46SJnhsVx8BFRZ42Q4xTVufTScNvr.cpu
+[2026-12-04 12:53:06.4019] [I] [zec-test] [0HNQI5TPMAFSM] Authorized worker tmTGU8GQ1HbRoGW7UMyzoreFwb8y6ttb7Vu.cpu
+[2026-12-04 12:53:06.4241] [I] [zec-test] [0HNQI5TPMAFSL] Share accepted: D=1
+[2026-12-04 12:53:06.4241] [I] [zec-test] [0HNQI5TPMAFSL] Share accepted: D=1
+[2026-12-04 12:53:06.4946] [I] [zec-test] Submitting block 13 [0c13abc4e49b8edbcd2dffa30e3a117e4db762758732484c6da642becf780f01]
+[2026-12-04 12:53:06.4946] [I] [zec-test] Submitting block 13 via submitblock (hex size: 285 bytes)
+[2026-12-04 12:53:06.5795] [I] [zec-test] Block 13 confirmed on chain - hash: 0c13abc4e49b8edbcd2dffa30e3a117e4db762758732484c6da642becf780f01, confirmations: 1, tx count: 1, coinbaseTx: b44e004bafd1c43ed33468098fe717dffef1724161fd877a45c4f148be008694
+[2026-12-04 12:53:06.5795] [I] [zec-test] Daemon accepted block 13 [0c13abc4e49b8edbcd2dffa30e3a117e4db762758732484c6da642becf780f01] submitted by tmTGU8GQ1HbRoGW7UMyzoreFwb8y6ttb7Vu
+[2026-12-04 12:53:06.5795] [I] [zec-test] [0HNQI5TPMAFSM] Share accepted: D=1

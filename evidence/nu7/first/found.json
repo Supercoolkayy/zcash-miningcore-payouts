@@ -1,0 +1,128 @@
+{
+  "block": {
+    "hash": "0c13abc4e49b8edbcd2dffa30e3a117e4db762758732484c6da642becf780f01",
+    "confirmations": 1,
+    "size": 285,
+    "height": 13,
+    "version": 4,
+    "merkleroot": "b44e004bafd1c43ed33468098fe717dffef1724161fd877a45c4f148be008694",
+    "blockcommitments": "5a23597ad45dadc3762fdd6560ac902ea8cf3ee690a0937f3b73d5b3655503e3",
+    "finalsaplingroot": "3e49b5f954aa9d3545bc6c37744661eea48d7c34e3000d82b7f0010c30f4c2fb",
+    "finalorchardroot": "ae2935f1dfd8a24aed7c70df7de3a668eb7a49b1319880dde2bbd9031ae5d82f",
+    "nTx": 1,
+    "tx": [
+      "b44e004bafd1c43ed33468098fe717dffef1724161fd877a45c4f148be008694"
+    ],
+    "time": 1296688606,
+    "nonce": "0000000000000000000000000000000000000000000000000000004e41020050",
+    "solution": "01c79b5ff7ae56d9862e2554ad34d46f99dd161ba69b02fd7583db1b71e615aaa6caf5d6",
+    "bits": "200f0f0f",
+    "difficulty": 1.0,
+    "chainSupply": {
+      "chainValue": 72.91666666,
+      "chainValueZat": 7291666666,
+      "monitored": true
+    },
+    "valuePools": [
+      {
+        "id": "transparent",
+        "chainValue": 64.16666669,
+        "chainValueZat": 6416666669,
+        "monitored": true,
+        "valueDelta": 1.83333334,
+        "valueDeltaZat": 183333334
+      },
+      {
+        "id": "sprout",
+        "chainValue": 0.0,
+        "chainValueZat": 0,
+        "monitored": false,
+        "valueDelta": 0.0,
+        "valueDeltaZat": 0
+      },
+      {
+        "id": "sapling",
+        "chainValue": 0.0,
+        "chainValueZat": 0,
+        "monitored": false,
+        "valueDelta": 0.0,
+        "valueDeltaZat": 0
+      },
+      {
+        "id": "orchard",
+        "chainValue": 0.0,
+        "chainValueZat": 0,
+        "monitored": false,
+        "valueDelta": 0.0,
+        "valueDeltaZat": 0
+      },
+      {
+        "id": "lockbox",
+        "chainValue": 8.74999997,
+        "chainValueZat": 874999997,
+        "monitored": true,
+        "valueDelta": 0.24999999,
+        "valueDeltaZat": 24999999
+      },
+      {
+        "id": "ironwood",
+        "chainValue": 0.0,
+        "chainValueZat": 0,
+        "monitored": false,
+        "valueDelta": 0.0,
+        "valueDeltaZat": 0
+      }
+    ],
+    "trees": {},
+    "previousblockhash": "b3692c96911dbb03cbc85345deead9b586bcd535828b0a7785d0db17eac5bc22"
+  },
+  "coinbase": {
+    "in_active_chain": true,
+    "hex": "0600008098b684d8d90a1977000000000d000000010000000000000000000000000000000000000000000000000000000000000000ffffffff065d04f09fa693ffffffff01d671ed0a000000001976a9147c6ebd0e1e901c36cdfffc307f40cd9a3ff7138388ac00000000",
+    "height": 13,
+    "confirmations": 1,
+    "vin": [
+      {
+        "coinbase": "5d04f09fa693",
+        "sequence": 4294967295
+      }
+    ],
+    "vout": [
+      {
+        "value": 1.83333334,
+        "valueZat": 183333334,
+        "n": 0,
+        "scriptPubKey": {
+          "asm": "OP_DUP OP_HASH160 7c6ebd0e1e901c36cdfffc307f40cd9a3ff71383 OP_EQUALVERIFY OP_CHECKSIG",
+          "hex": "76a9147c6ebd0e1e901c36cdfffc307f40cd9a3ff7138388ac",
+          "reqSigs": 1,
+          "type": "pubkeyhash",
+          "addresses": [
+            "tmM4HnCoFGiZmb5KfP7NwEajojyLgbjXw4z"
+          ]
+        }
+      }
+    ],
+    "vShieldedSpend": [],
+    "vShieldedOutput": [],
+    "vjoinsplit": [],
+    "orchard": {
+      "actions": [],
+      "valueBalance": 0.0,
+      "valueBalanceZat": 0
+    },
+    "valueBalance": 0.0,
+    "valueBalanceZat": 0,
+    "size": 107,
+    "time": 1296688606,
+    "txid": "b44e004bafd1c43ed33468098fe717dffef1724161fd877a45c4f148be008694",
+    "authdigest": "4610a1119b728e08501c7af162778d7b413c15d6ca68acdbb29eb3e3a90b61c3",
+    "overwintered": true,
+    "version": 6,
+    "versiongroupid": "d884b698",
+    "locktime": 0,
+    "expiryheight": 13,
+    "blockhash": "0c13abc4e49b8edbcd2dffa30e3a117e4db762758732484c6da642becf780f01",
+    "blocktime": 1296688606
+  }
+}

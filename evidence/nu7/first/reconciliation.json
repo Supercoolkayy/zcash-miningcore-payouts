@@ -1,0 +1,38 @@
+{
+  "height": 13,
+  "block": "0c13abc4e49b8edbcd2dffa30e3a117e4db762758732484c6da642becf780f01",
+  "coinbase": "b44e004bafd1c43ed33468098fe717dffef1724161fd877a45c4f148be008694",
+  "reward_zat": 183333334,
+  "invalid_proofs_rejected": 0,
+  "miners": [
+    {
+      "address": "tmTfkT46SJnhsVx8BFRZ42Q4xTVufTScNvr",
+      "shares": 2,
+      "earned_zat": "110000000.4",
+      "postgres_credit_zat": "110000000.400000000",
+      "confirmed_zat": 110000000,
+      "carry_zat": "0.400000000"
+    },
+    {
+      "address": "tmTGU8GQ1HbRoGW7UMyzoreFwb8y6ttb7Vu",
+      "shares": 1,
+      "earned_zat": "55000000.2",
+      "postgres_credit_zat": "55000000.200000000",
+      "confirmed_zat": 55000000,
+      "carry_zat": "0.200000000"
+    }
+  ],
+  "fees_zat": [
+    15000,
+    15000,
+    10000
+  ],
+  "remaining_pool_wallet_zat": 18293334,
+  "txids": [
+    "2ebcc8383a301a3d6387f7c3c4aa0c69d88a13c1e77e33969e42f04a88fcd88c",
+    "298f80e08a0801f03b23f5f0e0ea796e1f732c59784b8017675efe153a5aa442",
+    "91ad4613440f221a11e10a66366e41b58ce4af46a7567be8b2359d2915e88d9f"
+  ],
+  "duplicate_payments": 0,
+  "missing_whole_zat": 0
+}

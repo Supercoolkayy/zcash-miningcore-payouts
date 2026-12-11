@@ -1,0 +1,199 @@
+[
+  {
+    "miner": "tmTfkT46SJnhsVx8BFRZ42Q4xTVufTScNvr",
+    "sent": {
+      "id": 1,
+      "method": "mining.subscribe",
+      "params": [
+        "NU7-regtest/1"
+      ]
+    }
+  },
+  {
+    "miner": "tmTfkT46SJnhsVx8BFRZ42Q4xTVufTScNvr",
+    "received": {
+      "result": [
+        "0HNQI5TPMAFSL",
+        "500001"
+      ],
+      "id": 1
+    }
+  },
+  {
+    "miner": "tmTfkT46SJnhsVx8BFRZ42Q4xTVufTScNvr",
+    "sent": {
+      "id": 2,
+      "method": "mining.authorize",
+      "params": [
+        "tmTfkT46SJnhsVx8BFRZ42Q4xTVufTScNvr.cpu",
+        "x"
+      ]
+    }
+  },
+  {
+    "miner": "tmTfkT46SJnhsVx8BFRZ42Q4xTVufTScNvr",
+    "received": {
+      "result": true,
+      "id": 2
+    }
+  },
+  {
+    "miner": "tmTfkT46SJnhsVx8BFRZ42Q4xTVufTScNvr",
+    "received": {
+      "jsonrpc": "2.0",
+      "method": "mining.set_target",
+      "params": [
+        "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80"
+      ],
+      "id": null
+    }
+  },
+  {
+    "miner": "tmTfkT46SJnhsVx8BFRZ42Q4xTVufTScNvr",
+    "received": {
+      "jsonrpc": "2.0",
+      "method": "mining.notify",
+      "params": [
+        "00000001",
+        "04000000",
+        "22bcc5ea17dbd085770a8b8235d5bc86b5d9eade4553c8cb03bb1d91962c69b3",
+        "948600be48f1c4457a87fd614172f1fedf17e78f096834d33ec4d1af4b004eb4",
+        "e3035565b3d5733b7f93a090e63ecfa82e90ac6065dd2f76c3ad5dd47a59235a",
+        "dee5494d",
+        "0f0f0f20",
+        true
+      ],
+      "id": null
+    }
+  },
+  {
+    "miner": "tmTGU8GQ1HbRoGW7UMyzoreFwb8y6ttb7Vu",
+    "sent": {
+      "id": 1,
+      "method": "mining.subscribe",
+      "params": [
+        "NU7-regtest/1"
+      ]
+    }
+  },
+  {
+    "miner": "tmTGU8GQ1HbRoGW7UMyzoreFwb8y6ttb7Vu",
+    "received": {
+      "result": [
+        "0HNQI5TPMAFSM",
+        "500002"
+      ],
+      "id": 1
+    }
+  },
+  {
+    "miner": "tmTGU8GQ1HbRoGW7UMyzoreFwb8y6ttb7Vu",
+    "sent": {
+      "id": 2,
+      "method": "mining.authorize",
+      "params": [
+        "tmTGU8GQ1HbRoGW7UMyzoreFwb8y6ttb7Vu.cpu",
+        "x"
+      ]
+    }
+  },
+  {
+    "miner": "tmTGU8GQ1HbRoGW7UMyzoreFwb8y6ttb7Vu",
+    "received": {
+      "result": true,
+      "id": 2
+    }
+  },
+  {
+    "miner": "tmTGU8GQ1HbRoGW7UMyzoreFwb8y6ttb7Vu",
+    "received": {
+      "jsonrpc": "2.0",
+      "method": "mining.set_target",
+      "params": [
+        "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80"
+      ],
+      "id": null
+    }
+  },
+  {
+    "miner": "tmTGU8GQ1HbRoGW7UMyzoreFwb8y6ttb7Vu",
+    "received": {
+      "jsonrpc": "2.0",
+      "method": "mining.notify",
+      "params": [
+        "00000001",
+        "04000000",
+        "22bcc5ea17dbd085770a8b8235d5bc86b5d9eade4553c8cb03bb1d91962c69b3",
+        "948600be48f1c4457a87fd614172f1fedf17e78f096834d33ec4d1af4b004eb4",
+        "e3035565b3d5733b7f93a090e63ecfa82e90ac6065dd2f76c3ad5dd47a59235a",
+        "dee5494d",
+        "0f0f0f20",
+        true
+      ],
+      "id": null
+    }
+  },
+  {
+    "miner": "tmTfkT46SJnhsVx8BFRZ42Q4xTVufTScNvr",
+    "sent": {
+      "id": 3,
+      "method": "mining.submit",
+      "params": [
+        "tmTfkT46SJnhsVx8BFRZ42Q4xTVufTScNvr.cpu",
+        "00000001",
+        "dee5494d",
+        "0100000000000000000000000000000000000000000000000000000000",
+        "2405c3d3b760fbeeada20b7a357ad1e3bec9a320c5d20b13acc500a5292bdefe74254d43b4"
+      ]
+    }
+  },
+  {
+    "miner": "tmTfkT46SJnhsVx8BFRZ42Q4xTVufTScNvr",
+    "received": {
+      "result": true,
+      "id": 3
+    }
+  },
+  {
+    "miner": "tmTfkT46SJnhsVx8BFRZ42Q4xTVufTScNvr",
+    "sent": {
+      "id": 4,
+      "method": "mining.submit",
+      "params": [
+        "tmTfkT46SJnhsVx8BFRZ42Q4xTVufTScNvr.cpu",
+        "00000001",
+        "dee5494d",
+        "1227000000000000000000000000000000000000000000000000000000",
+        "2413e08813162719b969414fd61d771b9a0f6c4443e55704cca53aee6b6625d5474eebb9e4"
+      ]
+    }
+  },
+  {
+    "miner": "tmTfkT46SJnhsVx8BFRZ42Q4xTVufTScNvr",
+    "received": {
+      "result": true,
+      "id": 4
+    }
+  },
+  {
+    "miner": "tmTGU8GQ1HbRoGW7UMyzoreFwb8y6ttb7Vu",
+    "sent": {
+      "id": 3,
+      "method": "mining.submit",
+      "params": [
+        "tmTGU8GQ1HbRoGW7UMyzoreFwb8y6ttb7Vu.cpu",
+        "00000001",
+        "dee5494d",
+        "414e000000000000000000000000000000000000000000000000000000",
+        "2401c79b5ff7ae56d9862e2554ad34d46f99dd161ba69b02fd7583db1b71e615aaa6caf5d6"
+      ]
+    }
+  },
+  {
+    "miner": "tmTGU8GQ1HbRoGW7UMyzoreFwb8y6ttb7Vu",
+    "received": {
+      "result": true,
+      "id": 3
+    }
+  }
+]

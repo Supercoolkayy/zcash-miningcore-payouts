@@ -1,0 +1,79 @@
+{
+  "shares": [
+    {
+      "poolid": "zec-test",
+      "blockheight": 13,
+      "difficulty": 1,
+      "networkdifficulty": 8.50000050663951,
+      "miner": "tmTGU8GQ1HbRoGW7UMyzoreFwb8y6ttb7Vu",
+      "worker": "cpu",
+      "useragent": "NU7-regtest/1",
+      "ipaddress": "::ffff:127.0.0.1",
+      "source": null,
+      "created": "2026-12-04T12:53:06.581558-05:00"
+    }
+  ],
+  "blocks": [
+    {
+      "id": 1,
+      "poolid": "zec-test",
+      "blockheight": 13,
+      "networkdifficulty": 8.50000050663951,
+      "status": "confirmed",
+      "type": null,
+      "confirmationprogress": 1,
+      "effort": 0.23529410362243652,
+      "minereffort": null,
+      "transactionconfirmationdata": "b44e004bafd1c43ed33468098fe717dffef1724161fd877a45c4f148be008694",
+      "miner": "tmTGU8GQ1HbRoGW7UMyzoreFwb8y6ttb7Vu",
+      "reward": 1.83333334,
+      "source": null,
+      "hash": "0c13abc4e49b8edbcd2dffa30e3a117e4db762758732484c6da642becf780f01",
+      "created": "2026-12-04T12:53:06.581558-05:00"
+    }
+  ],
+  "balance_changes": [
+    {
+      "id": 1,
+      "poolid": "zec-test",
+      "address": "tmTGU8GQ1HbRoGW7UMyzoreFwb8y6ttb7Vu",
+      "amount": 0.550000002,
+      "usage": "Reward for 0K shares for block 13",
+      "tags": [],
+      "created": "2026-12-04T12:55:58.493791-05:00"
+    },
+    {
+      "id": 2,
+      "poolid": "zec-test",
+      "address": "tmTfkT46SJnhsVx8BFRZ42Q4xTVufTScNvr",
+      "amount": 1.100000004,
+      "usage": "Reward for 0K shares for block 13",
+      "tags": [],
+      "created": "2026-12-04T12:55:58.510267-05:00"
+    }
+  ],
+  "balances": [
+    {
+      "poolid": "zec-test",
+      "address": "tmTGU8GQ1HbRoGW7UMyzoreFwb8y6ttb7Vu",
+      "amount": 0.550000002,
+      "created": "2026-12-04T12:55:58.493791-05:00",
+      "updated": "2026-12-04T12:55:58.493791-05:00"
+    },
+    {
+      "poolid": "zec-test",
+      "address": "tmTfkT46SJnhsVx8BFRZ42Q4xTVufTScNvr",
+      "amount": 1.100000004,
+      "created": "2026-12-04T12:55:58.510267-05:00",
+      "updated": "2026-12-04T12:55:58.510267-05:00"
+    }
+  ],
+  "payments": [],
+  "zecd_payout_batch": [
+    {
+      "poolid": "zec-test",
+      "id": "7b05b34a-3e76-4704-9c44-d91a49ea2d24",
+      "snapshot": "{\"Id\":\"7b05b34a-3e76-4704-9c44-d91a49ea2d24\",\"Payees\":[{\"PoolId\":\"zec-test\",\"Address\":\"tmTGU8GQ1HbRoGW7UMyzoreFwb8y6ttb7Vu\",\"Amount\":0.55,\"Created\":\"2026-12-04T17:55:58.493791Z\",\"Updated\":\"2026-12-04T17:55:58.493791Z\"},{\"PoolId\":\"zec-test\",\"Address\":\"tmTfkT46SJnhsVx8BFRZ42Q4xTVufTScNvr\",\"Amount\":1.1,\"Created\":\"2026-12-04T17:55:58.510267Z\",\"Updated\":\"2026-12-04T17:55:58.510267Z\"}],\"StageAddress\":\"tmXdypwFGa17Gwg8frAPGNqmws1X9jsFSqg\",\"StageAmount\":1.65010,\"StageOperation\":\"opid-b94883da-2f3d-4307-8f8f-26edfbeff57c\",\"StageTx\":\"298f80e08a0801f03b23f5f0e0ea796e1f732c59784b8017675efe153a5aa442\",\"Sending\":true,\"PaymentOperation\":\"opid-a038eb79-ff99-4206-ba61-f67762df48c7\"}"
+    }
+  ]
+}
