@@ -1,0 +1,24 @@
+{
+  "balances_zat": {
+    "tmEwHbMwVS9F1QrRzRxoL6xdYMTgRyU1wt8": 0,
+    "tmJLcq4WUKcJaBnmbtiyhEWkD4xpo2ZkX4n": 0,
+    "tmK6gFSGkPm5TemonRYPZMYkUBDGUYBkKUY": 0
+  },
+  "payments": [
+    {
+      "address": "tmJLcq4WUKcJaBnmbtiyhEWkD4xpo2ZkX4n",
+      "zat": 1234567,
+      "txid": "8d71b8c0d2534fc3e126615164c802a8ccb9cfc1c8e78df1c703de9c51b8f396"
+    },
+    {
+      "address": "tmK6gFSGkPm5TemonRYPZMYkUBDGUYBkKUY",
+      "zat": 2345678,
+      "txid": "8d71b8c0d2534fc3e126615164c802a8ccb9cfc1c8e78df1c703de9c51b8f396"
+    },
+    {
+      "address": "tmEwHbMwVS9F1QrRzRxoL6xdYMTgRyU1wt8",
+      "zat": 3456789,
+      "txid": "8d71b8c0d2534fc3e126615164c802a8ccb9cfc1c8e78df1c703de9c51b8f396"
+    }
+  ]
+}

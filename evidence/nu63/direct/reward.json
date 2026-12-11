@@ -1,0 +1,67 @@
+{
+  "height": 9,
+  "tip": 110,
+  "coinbase": {
+    "in_active_chain": true,
+    "hex": "0600008098b684d85b16a5370000000009000000010000000000000000000000000000000000000000000000000000000000000000ffffffff285926f09fa6933a2055884d2a67e889f530615ca22fd03154dad2f91cb4267ae3e3a1780c5b077936ffffffff018055c820000000001976a914001bc68217948b81e754ffdfc4ed34063ce8d03f88ac00000000",
+    "height": 9,
+    "confirmations": 1,
+    "vin": [
+      {
+        "coinbase": "5926f09fa6933a2055884d2a67e889f530615ca22fd03154dad2f91cb4267ae3e3a1780c5b077936",
+        "sequence": 4294967295
+      }
+    ],
+    "vout": [
+      {
+        "value": 5.5,
+        "valueZat": 550000000,
+        "n": 0,
+        "scriptPubKey": {
+          "asm": "OP_DUP OP_HASH160 001bc68217948b81e754ffdfc4ed34063ce8d03f OP_EQUALVERIFY OP_CHECKSIG",
+          "hex": "76a914001bc68217948b81e754ffdfc4ed34063ce8d03f88ac",
+          "reqSigs": 1,
+          "type": "pubkeyhash",
+          "addresses": [
+            "tm9ivc3NsB38NiGytZdjWFNQ4nmTo4mn5kp"
+          ]
+        }
+      }
+    ],
+    "vShieldedSpend": [],
+    "vShieldedOutput": [],
+    "vjoinsplit": [],
+    "orchard": {
+      "actions": [],
+      "valueBalance": 0.0,
+      "valueBalanceZat": 0
+    },
+    "valueBalance": 0.0,
+    "valueBalanceZat": 0,
+    "size": 141,
+    "time": 1296688606,
+    "txid": "cefe8e7c1e9c500ac25cca0a2b74e0be06301393794fa809a262a06b20352ffe",
+    "authdigest": "0522d73cf8a527f936ce945b94fd9445bfd2f85df72e38706e4f99852e0ab55a",
+    "overwintered": true,
+    "version": 6,
+    "versiongroupid": "d884b698",
+    "locktime": 0,
+    "expiryheight": 9,
+    "blockhash": "c1dfa7277b92be0efb1348ba14ab8bf32cd9d3ca0ddaf20622c9d4a482d39aa2",
+    "blocktime": 1296688606
+  },
+  "mature": [
+    {
+      "address": "tm9ivc3NsB38NiGytZdjWFNQ4nmTo4mn5kp",
+      "amount": 5.5,
+      "confirmations": 102,
+      "generated": true,
+      "pool": "transparent",
+      "safe": true,
+      "solvable": true,
+      "spendable": true,
+      "txid": "cefe8e7c1e9c500ac25cca0a2b74e0be06301393794fa809a262a06b20352ffe",
+      "vout": 0
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "method": "z_sendmany",
+  "params": [
+    "uregtest1k7vsecfv0pcdgul2pf8fa7ejewqcsn598esvas025f8sqma3vm2yhp65qxyk3wavq2k667p26lz8d35t7g4z3zgypwepgp3adyvp3s32",
+    [
+      {
+        "address": "tmJLcq4WUKcJaBnmbtiyhEWkD4xpo2ZkX4n",
+        "amount": 0.01234567
+      },
+      {
+        "address": "tmK6gFSGkPm5TemonRYPZMYkUBDGUYBkKUY",
+        "amount": 0.02345678
+      },
+      {
+        "address": "tmEwHbMwVS9F1QrRzRxoL6xdYMTgRyU1wt8",
+        "amount": 0.03456789
+      }
+    ],
+    8,
+    0.0001,
+    "AllowRevealedRecipients"
+  ],
+  "error": "z_sendmany {\"code\": -8, \"message\": \"fee is not supported (fees are ZIP-317, computed by the wallet)\"}"
+}

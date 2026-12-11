@@ -1,0 +1,44 @@
+{
+  "mode": "direct",
+  "txids": {
+    "reward": "cefe8e7c1e9c500ac25cca0a2b74e0be06301393794fa809a262a06b20352ffe",
+    "shield": "c15f7e0c0413fe6d98fa7776848e0b4aa8c0a7ca3ae67b8bc1129bed7b95633e",
+    "first": "aaa2e19ea40bf92523a7fa4050576682b509d095cf1461ace529e362d1a1b170",
+    "second": "8d71b8c0d2534fc3e126615164c802a8ccb9cfc1c8e78df1c703de9c51b8f396"
+  },
+  "fees_paid_by_pool_zat": {
+    "shield": 15000,
+    "first": 35000,
+    "second": 25000
+  },
+  "ironwood_retained_zat": 535850932,
+  "miners": [
+    {
+      "address": "tmJLcq4WUKcJaBnmbtiyhEWkD4xpo2ZkX4n",
+      "owed_zat": 1234567,
+      "received_zat": 2469134,
+      "recorded_zat": 1234567,
+      "remaining_zat": 0,
+      "overpaid_zat": 1234567,
+      "miner_fee_zat": 0
+    },
+    {
+      "address": "tmK6gFSGkPm5TemonRYPZMYkUBDGUYBkKUY",
+      "owed_zat": 2345678,
+      "received_zat": 4691356,
+      "recorded_zat": 2345678,
+      "remaining_zat": 0,
+      "overpaid_zat": 2345678,
+      "miner_fee_zat": 0
+    },
+    {
+      "address": "tmEwHbMwVS9F1QrRzRxoL6xdYMTgRyU1wt8",
+      "owed_zat": 3456789,
+      "received_zat": 6913578,
+      "recorded_zat": 3456789,
+      "remaining_zat": 0,
+      "overpaid_zat": 3456789,
+      "miner_fee_zat": 0
+    }
+  ]
+}
