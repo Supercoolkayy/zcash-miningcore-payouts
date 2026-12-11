@@ -1,0 +1,15 @@
+{
+  "reward": "tmUVwQacZkfZ4eQn9zdUo6hmLjRsJTmHT9z",
+  "shield": "uregtest1w5zp6hfgwjte338ejr5ep42dvggyztexlexx5gchydda9mlyukqgp7we6fqd6gppzxkkm5l5fmghqnyp2vxwrdhajwpx6q442q254p3z",
+  "staging": "tmCnoFoQTc8amPTEAPNmEZHs6gfTE1ZjZjo",
+  "payees": [
+    "tmNaa3TEZK9pSVDrUv5KcsWca15cja26hBF",
+    "tmEexNqATA8hTxJscE2wBHzCxv464JwT8Jg",
+    "tmPDnCY3F6aZMeyC5pK5TaMBNXzd68cnpkW"
+  ],
+  "owed_zat": [
+    1234567,
+    2345678,
+    3456789
+  ]
+}

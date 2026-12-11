@@ -1,0 +1,32 @@
+{
+  "Id": "025b0241-cb86-438e-b653-5153df6ed337",
+  "Payees": [
+    {
+      "PoolId": "zec-test",
+      "Address": "tmEexNqATA8hTxJscE2wBHzCxv464JwT8Jg",
+      "Amount": 0.02345678,
+      "Created": "2026-12-04T04:19:30.897991Z",
+      "Updated": "2026-12-04T04:19:30.897991Z"
+    },
+    {
+      "PoolId": "zec-test",
+      "Address": "tmNaa3TEZK9pSVDrUv5KcsWca15cja26hBF",
+      "Amount": 0.01234567,
+      "Created": "2026-12-04T04:19:30.897991Z",
+      "Updated": "2026-12-04T04:19:30.897991Z"
+    },
+    {
+      "PoolId": "zec-test",
+      "Address": "tmPDnCY3F6aZMeyC5pK5TaMBNXzd68cnpkW",
+      "Amount": 0.03456789,
+      "Created": "2026-12-04T04:19:30.897991Z",
+      "Updated": "2026-12-04T04:19:30.897991Z"
+    }
+  ],
+  "StageAddress": "tmT4YtZTYMEGNM5oXArAWc4g8aZ6iBzH9yk",
+  "StageAmount": 0.07052034,
+  "StageOperation": "opid-7dba188a-600b-46d4-bfe7-2b7f4b68dd28",
+  "StageTx": "81c1952a885b8824cd3f0d225e9ca232265b2ae58c22563e63c171de9a18c8e4",
+  "Sending": true,
+  "PaymentOperation": "opid-b1d1c563-8351-4d59-adad-a4901e691f92"
+}

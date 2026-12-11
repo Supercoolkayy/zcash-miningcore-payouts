@@ -1,0 +1,7 @@
+{
+  "lock_wait": "INSERT INTO payments(poolid, coin, address, amount, transactionconfirmationdata, created)\n\n            VALUES($1, $2, $3, $4, $5, $6)",
+  "mempool": [
+    "947161ea194f4bce4f49a741586deae7179579f2676b525e04337c440e871320"
+  ],
+  "exitcode": 1
+}
