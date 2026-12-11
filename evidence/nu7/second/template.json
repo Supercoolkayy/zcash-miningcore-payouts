@@ -1,0 +1,39 @@
+{
+  "capabilities": [
+    "proposal"
+  ],
+  "version": 4,
+  "previousblockhash": "565c700d3a51ca2f4f6b4cfad12c813b988e7d1658661c1f8578f12971927960",
+  "blockcommitmentshash": "98e15909a5ec0d017cb047a98b8d31145dcedb5a8d1f1aa74e834e222313a7e3",
+  "lightclientroothash": "98e15909a5ec0d017cb047a98b8d31145dcedb5a8d1f1aa74e834e222313a7e3",
+  "finalsaplingroothash": "98e15909a5ec0d017cb047a98b8d31145dcedb5a8d1f1aa74e834e222313a7e3",
+  "defaultroots": {
+    "merkleroot": "85197441abf6efa4c1ec011259ecbd5226404c41330f46cdbbb4af51580b5f8b",
+    "chainhistoryroot": "8de9ab68861532e0359ba68f73a313707adc3e4c96a1e8b8cbd910c21aa78e47",
+    "authdataroot": "4610a1119b728e08501c7af162778d7b413c15d6ca68acdbb29eb3e3a90b61c3",
+    "blockcommitmentshash": "98e15909a5ec0d017cb047a98b8d31145dcedb5a8d1f1aa74e834e222313a7e3"
+  },
+  "transactions": [],
+  "coinbasetxn": {
+    "data": "0600008098b684d8d90a1977000000000d000000010000000000000000000000000000000000000000000000000000000000000000ffffffff065d04f09fa693ffffffff01d671ed0a000000001976a91476edb7e7c7d1ae425113d3509e635b1b82e2586488ac00000000",
+    "hash": "85197441abf6efa4c1ec011259ecbd5226404c41330f46cdbbb4af51580b5f8b",
+    "authdigest": "4610a1119b728e08501c7af162778d7b413c15d6ca68acdbb29eb3e3a90b61c3",
+    "depends": [],
+    "fee": 0,
+    "sigops": 1,
+    "required": true
+  },
+  "longpollid": "0000000012c6489ea31796414446000000000000000000",
+  "target": "0f0f0f0000000000000000000000000000000000000000000000000000000000",
+  "mintime": 1296688606,
+  "mutable": [
+    "time"
+  ],
+  "noncerange": "00000000ffffffff",
+  "sigoplimit": 20000,
+  "sizelimit": 2000000,
+  "curtime": 1296688606,
+  "bits": "200f0f0f",
+  "height": 13,
+  "maxtime": 1796414446
+}

@@ -1,0 +1,225 @@
+[
+  {
+    "miner": "tmMbhSKoDDhRVgTFVk393D7mQZyMp1ihFJJ",
+    "sent": {
+      "id": 1,
+      "method": "mining.subscribe",
+      "params": [
+        "NU7-regtest/1"
+      ]
+    }
+  },
+  {
+    "miner": "tmMbhSKoDDhRVgTFVk393D7mQZyMp1ihFJJ",
+    "received": {
+      "result": [
+        "0HNQI6286R18B",
+        "b00001"
+      ],
+      "id": 1
+    }
+  },
+  {
+    "miner": "tmMbhSKoDDhRVgTFVk393D7mQZyMp1ihFJJ",
+    "sent": {
+      "id": 2,
+      "method": "mining.authorize",
+      "params": [
+        "tmMbhSKoDDhRVgTFVk393D7mQZyMp1ihFJJ.cpu",
+        "x"
+      ]
+    }
+  },
+  {
+    "miner": "tmMbhSKoDDhRVgTFVk393D7mQZyMp1ihFJJ",
+    "received": {
+      "result": true,
+      "id": 2
+    }
+  },
+  {
+    "miner": "tmMbhSKoDDhRVgTFVk393D7mQZyMp1ihFJJ",
+    "received": {
+      "jsonrpc": "2.0",
+      "method": "mining.set_target",
+      "params": [
+        "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80"
+      ],
+      "id": null
+    }
+  },
+  {
+    "miner": "tmMbhSKoDDhRVgTFVk393D7mQZyMp1ihFJJ",
+    "received": {
+      "jsonrpc": "2.0",
+      "method": "mining.notify",
+      "params": [
+        "00000001",
+        "04000000",
+        "6079927129f178851f1c6658167d8e983b812cd1fa4c6b4f2fca513a0d705c56",
+        "8b5f0b5851afb4bbcd460f33414c402652bdec591201ecc1a4eff6ab41741985",
+        "e3a71323224e834ea71a1f8d5adbce5d14318d8ba947b07c010deca50959e198",
+        "dee5494d",
+        "0f0f0f20",
+        true
+      ],
+      "id": null
+    }
+  },
+  {
+    "miner": "tmVsncrLBGtCPSNpZseWKwN8w3gSMNAAZPS",
+    "sent": {
+      "id": 1,
+      "method": "mining.subscribe",
+      "params": [
+        "NU7-regtest/1"
+      ]
+    }
+  },
+  {
+    "miner": "tmVsncrLBGtCPSNpZseWKwN8w3gSMNAAZPS",
+    "received": {
+      "result": [
+        "0HNQI6286R18C",
+        "b00002"
+      ],
+      "id": 1
+    }
+  },
+  {
+    "miner": "tmVsncrLBGtCPSNpZseWKwN8w3gSMNAAZPS",
+    "sent": {
+      "id": 2,
+      "method": "mining.authorize",
+      "params": [
+        "tmVsncrLBGtCPSNpZseWKwN8w3gSMNAAZPS.cpu",
+        "x"
+      ]
+    }
+  },
+  {
+    "miner": "tmVsncrLBGtCPSNpZseWKwN8w3gSMNAAZPS",
+    "received": {
+      "result": true,
+      "id": 2
+    }
+  },
+  {
+    "miner": "tmVsncrLBGtCPSNpZseWKwN8w3gSMNAAZPS",
+    "received": {
+      "jsonrpc": "2.0",
+      "method": "mining.set_target",
+      "params": [
+        "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80"
+      ],
+      "id": null
+    }
+  },
+  {
+    "miner": "tmVsncrLBGtCPSNpZseWKwN8w3gSMNAAZPS",
+    "received": {
+      "jsonrpc": "2.0",
+      "method": "mining.notify",
+      "params": [
+        "00000001",
+        "04000000",
+        "6079927129f178851f1c6658167d8e983b812cd1fa4c6b4f2fca513a0d705c56",
+        "8b5f0b5851afb4bbcd460f33414c402652bdec591201ecc1a4eff6ab41741985",
+        "e3a71323224e834ea71a1f8d5adbce5d14318d8ba947b07c010deca50959e198",
+        "dee5494d",
+        "0f0f0f20",
+        true
+      ],
+      "id": null
+    }
+  },
+  {
+    "miner": "tmMbhSKoDDhRVgTFVk393D7mQZyMp1ihFJJ",
+    "sent": {
+      "id": 3,
+      "method": "mining.submit",
+      "params": [
+        "tmMbhSKoDDhRVgTFVk393D7mQZyMp1ihFJJ.cpu",
+        "00000001",
+        "dee5494d",
+        "efefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+        "24000000000000000000000000000000000000000000000000000000000000000000000000"
+      ]
+    }
+  },
+  {
+    "miner": "tmMbhSKoDDhRVgTFVk393D7mQZyMp1ihFJJ",
+    "received": {
+      "result": false,
+      "error": {
+        "code": 20,
+        "message": "invalid solution",
+        "data": null
+      },
+      "id": 3
+    }
+  },
+  {
+    "miner": "tmMbhSKoDDhRVgTFVk393D7mQZyMp1ihFJJ",
+    "sent": {
+      "id": 4,
+      "method": "mining.submit",
+      "params": [
+        "tmMbhSKoDDhRVgTFVk393D7mQZyMp1ihFJJ.cpu",
+        "00000001",
+        "dee5494d",
+        "0100000000000000000000000000000000000000000000000000000000",
+        "240432d414409eb49bc40eb7a45c036b9a1bf61979c7f9b2a1c94ac825c9163bc2a972331e"
+      ]
+    }
+  },
+  {
+    "miner": "tmMbhSKoDDhRVgTFVk393D7mQZyMp1ihFJJ",
+    "received": {
+      "result": true,
+      "id": 4
+    }
+  },
+  {
+    "miner": "tmMbhSKoDDhRVgTFVk393D7mQZyMp1ihFJJ",
+    "sent": {
+      "id": 5,
+      "method": "mining.submit",
+      "params": [
+        "tmMbhSKoDDhRVgTFVk393D7mQZyMp1ihFJJ.cpu",
+        "00000001",
+        "dee5494d",
+        "1227000000000000000000000000000000000000000000000000000000",
+        "24021e309b61b9ddbd9d195adbfcd2f484d50c0dcec5f365bf0e63ca61eaee1c2635ea65d7"
+      ]
+    }
+  },
+  {
+    "miner": "tmMbhSKoDDhRVgTFVk393D7mQZyMp1ihFJJ",
+    "received": {
+      "result": true,
+      "id": 5
+    }
+  },
+  {
+    "miner": "tmVsncrLBGtCPSNpZseWKwN8w3gSMNAAZPS",
+    "sent": {
+      "id": 3,
+      "method": "mining.submit",
+      "params": [
+        "tmVsncrLBGtCPSNpZseWKwN8w3gSMNAAZPS.cpu",
+        "00000001",
+        "dee5494d",
+        "3c4e000000000000000000000000000000000000000000000000000000",
+        "241034caf462a1f107dc1745d379e5af9ded734cef373d093e9b1fe659732057e9a64f07d1"
+      ]
+    }
+  },
+  {
+    "miner": "tmVsncrLBGtCPSNpZseWKwN8w3gSMNAAZPS",
+    "received": {
+      "result": true,
+      "id": 3
+    }
+  }
+]

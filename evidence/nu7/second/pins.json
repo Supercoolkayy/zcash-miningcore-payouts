@@ -1,0 +1,11 @@
+{
+  "miningcore": "a39c58455daa447af0c539b6c2c32eff1fbae882",
+  "zecd": "3a8a2ef813206c159e289116ed25ae2c641a698d",
+  "zebra": "6d1e414d6f55e4180d0e47baaa934bf97d5b4fec",
+  "dotnet": "9.0.321",
+  "postgres": "16.10",
+  "assemblies_sha256": {
+    "control": "e3fbf8ecb3236181f3ea90ff4234a77ee960de8b22f8f9f6e8997562d3733a66",
+    "fixed": "b68608532a64a2637d5d353c8df9c47204f471e08d9bcaf5877dc363e4201ff8"
+  }
+}

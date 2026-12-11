@@ -1,0 +1,28 @@
+{
+  "tx": {
+    "amount": 1.83333334,
+    "bip125-replaceable": "no",
+    "blockhash": "01844332aeb69c4435e0a9e8776c5e83971fb2d5aacb1cc1c64dfcd53ce45f33",
+    "blockheight": 13,
+    "blockindex": 0,
+    "blocktime": 1296688606,
+    "confirmations": 99,
+    "details": [
+      {
+        "address": "tmLZBqmdK9kKvMvc1ZRAcKaon6Ww3DG9c8F",
+        "amount": 1.83333334,
+        "category": "receive",
+        "diversifier_index": 1,
+        "label": "",
+        "pool": "transparent",
+        "vout": 0
+      }
+    ],
+    "hex": "0600008098b684d8d90a1977000000000d000000010000000000000000000000000000000000000000000000000000000000000000ffffffff065d04f09fa693ffffffff01d671ed0a000000001976a91476edb7e7c7d1ae425113d3509e635b1b82e2586488ac00000000",
+    "time": 1296688606,
+    "timereceived": 1296688606,
+    "txid": "85197441abf6efa4c1ec011259ecbd5226404c41330f46cdbbb4af51580b5f8b",
+    "walletconflicts": []
+  },
+  "unspent": []
+}
